@@ -85,12 +85,14 @@ def main(demo=False):
     fig, ax = plt.subplots(1, 2, figsize=(13, 4.8))
     colors = ["#2471a3", "#c0392b", "#27ae60", "#e67e22", "#8e44ad"]
 
-    print(f"{'Ticker':8s}{'Windows':>9s}{'Mean P&L':>11s}{'Std dev':>10s}{'Worst':>9s}")
+    print(f"{'Ticker':8s}{'Windows':>9s}{'Mean P&L':>11s}{'Std dev':>10s}{'Worst':>9s}"
+          f"{'Vol-gap R²':>12s}")
     for (ticker, px), c in zip(prices.items(), colors):
         res = rolling_hedge(px)
         pnl, priced, realised = res[:, 0], res[:, 1], res[:, 2]
+        r2 = np.corrcoef(realised - priced, pnl)[0, 1] ** 2   # share of P&L explained by vol gap
         print(f"{ticker:8s}{len(pnl):>9d}{pnl.mean():>+10.1f}%{pnl.std():>9.1f}%"
-              f"{pnl.min():>8.0f}%")
+              f"{pnl.min():>8.0f}%{r2:>11.0%}")
         ax[0].hist(pnl, bins=40, alpha=0.55, color=c, label=ticker)
         ax[1].scatter((realised - priced) * 100, pnl, s=8, alpha=0.5, color=c, label=ticker)
 
