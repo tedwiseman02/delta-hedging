@@ -74,8 +74,4 @@ streamlit run app.py             # interactive demo
 | `real_data_hedging.py` | Rolling one-year hedges on real prices |
 | `app.py` | Interactive Streamlit demo |
 
-## Related projects
 
-- [Black-Scholes Options Pricing & Greeks Model](FILL IN: GitHub link): the pricing and delta used here
-- [Equity Risk & Monte Carlo Simulation Tool](FILL IN: GitHub link): the simulation approach used here
-- [Volatility Forecasting](FILL IN: GitHub link): which method best predicts next month's volatility, since this project shows that volatility drives the result
