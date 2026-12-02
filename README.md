@@ -78,3 +78,4 @@ streamlit run app.py             # interactive demo
 
 - [Black-Scholes Options Pricing & Greeks Model](https://github.com/tedwiseman02/options-pricing-model): the pricing and delta approach this project builds on
 - [Equity Risk & Monte Carlo Simulation Tool](https://github.com/tedwiseman02/python-quant-finance-project): the simulation approach this project builds on
+- - [Volatility Forecasting](https://github.com/tedwiseman02/volatility-forecasting): tests which method best predicts next month's volatility, since this project shows volatility drives the result
