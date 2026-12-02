@@ -33,10 +33,23 @@ The error falls roughly with the square root of the number of hedges.
 
 ## Real-data test
 
-[FILL IN after running `real_data_hedging.py`: one short paragraph. Which stocks, which dates, how the spread of daily-hedge P&L compared with the simulated 4.7% of premium, and which stock hedged worst. Paste the real results table and chart here. Delete this section if you do not run it.]
+I ran the same daily-hedged short call on about ten years of real daily prices (from 2017) for Apple, Tesla and AstraZeneca (AZN.L), using every one-year window (a new window every 5 days, about 400 per stock). Free data has no option prices, so each option is priced using the previous year's realised volatility, then hedged through the following year's actual prices.
 
-Option prices are not available in free data, so each option is priced using the previous year's realised volatility as a stand-in for implied volatility.
+![Real-data results](real_data_results.png)
 
+| Stock | Windows | Mean P&L | Std dev | Worst | Vol-gap R² |
+|---|---|---|---|---|---|
+| AAPL | 398 | -10.3% | 33.7% | -110% | 82% |
+| TSLA | 398 | -3.7% | 35.5% | -150% | 64% |
+| AZN.L | 401 | -5.0% | 20.7% | -73% | 88% |
+
+All P&L figures are as a percentage of the option premium.
+
+**Findings**
+- Real outcomes are far more spread out than the simulation. The standard deviation is 21-36% of the premium, against 4.7% for the simulated daily hedge.
+- Most of that spread comes from volatility, not from the mechanics of hedging. The gap between realised and priced volatility explains 64-88% of the variation in P&L (R²), consistent with the simulated result that P&L depends on realised against priced volatility.
+- The average P&L is negative for all three stocks. In this sample, the following year's volatility was typically higher than the previous year's, which includes the 2020 crash. The windows overlap and cover only about ten years, so the averages are indicative, not precise.
+  
 ## Limitations
 
 - Constant volatility and smooth price paths: no jumps, no volatility smile.
