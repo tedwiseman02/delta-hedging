@@ -74,4 +74,7 @@ streamlit run app.py             # interactive demo
 | `real_data_hedging.py` | Rolling one-year hedges on real prices |
 | `app.py` | Interactive Streamlit demo |
 
+## Related projects
 
+- [Black-Scholes Options Pricing & Greeks Model](https://github.com/tedwiseman02/options-pricing-model): the pricing and delta approach this project builds on
+- [Equity Risk & Monte Carlo Simulation Tool](https://github.com/tedwiseman02/python-quant-finance-project): the simulation approach this project builds on
